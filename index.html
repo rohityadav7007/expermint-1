@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Composer</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#db2a2a;
+}
+
+.container{
+    width:500px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    resize:none;
+    font-size:16px;
+    padding:10px;
+}
+
+.platforms{
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    background:#007bff;
+    color:rgb(243, 239, 239);
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#count{
+    font-weight:bold;
+    color:green;
+}
+
+.success{
+    color:green;
+}
+
+.error{
+    color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Post Composer</h2>
+
+<label>Select Platforms</label>
+
+<div class="platforms">
+
+<input type="checkbox" value="Instagram" class="platform">
+Instagram
+
+<br>
+
+<input type="checkbox" value="Twitter" class="platform">
+Twitter (280)
+
+<br>
+
+<input type="checkbox" value="LinkedIn" class="platform">
+LinkedIn (3000)
+
+</div>
+
+<textarea id="post" placeholder="Write your post..."></textarea>
+
+<p>Characters : <span id="count">0</span></p>
+
+<button onclick="publishPost()">Publish</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+const textarea=document.getElementById("post");
+const count=document.getElementById("count");
+
+textarea.addEventListener("input",function(){
+
+count.innerText=textarea.value.length;
+
+});
+
+function publishPost(){
+
+let text=textarea.value.trim();
+let length=text.length;
+
+let selected=document.querySelectorAll(".platform:checked");
+
+let msg=document.getElementById("message");
+
+msg.innerHTML="";
+msg.className="";
+
+if(selected.length==0){
+
+msg.innerHTML="Please select at least one platform.";
+msg.className="error";
+return;
+
+}
+
+if(length==0){
+
+msg.innerHTML="Post cannot be empty.";
+msg.className="error";
+return;
+
+}
+
+let errors=[];
+
+selected.forEach(function(platform){
+
+let name=platform.value;
+
+if(name=="Twitter" && length>280){
+
+errors.push("Twitter allows only 280 characters.");
+
+}
+
+if(name=="Instagram" && length>2200){
+
+errors.push("Instagram allows only 2200 characters.");
+
+}
+
+if(name=="LinkedIn" && length>3000){
+
+errors.push("LinkedIn allows only 3000 characters.");
+
+}
+
+});
+
+if(errors.length>0){
+
+msg.innerHTML=errors.join("<br>");
+msg.className="error";
+
+}
+else{
+
+let names=[];
+
+selected.forEach(function(p){
+
+names.push(p.value);
+
+});
+
+msg.innerHTML="Post successfully published to: "+names.join(", ");
+
+msg.className="success";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
